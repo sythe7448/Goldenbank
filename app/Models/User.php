@@ -6,6 +6,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
@@ -51,6 +52,13 @@ class User extends Authenticatable implements FilamentUser
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::created(function (self $user) {
+            \App\Models\Account::firstOrCreate(['user_id' => $user->id]);
+        });
+    }
+
     /**
      * Get the user's initials
      */
@@ -61,6 +69,11 @@ class User extends Authenticatable implements FilamentUser
             ->take(2)
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
+    }
+
+    public function account(): HasOne
+    {
+        return $this->hasOne(Account::class);
     }
 
     public function canAccessPanel(Panel $panel): bool

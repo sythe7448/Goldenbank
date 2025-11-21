@@ -11,8 +11,11 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
+        <!-- App & Filament styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @filamentStyles
+        @livewireStyles
+        <link rel="stylesheet" href="{{ asset('css/filament/filament/app.css') }}">
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
@@ -32,5 +35,11 @@
                 {{ $slot }}
             </main>
         </div>
+        @filamentScripts
+        @livewireScripts
+        <script src="{{ asset('js/filament/support/support.js') }}" defer></script>
+        <script src="{{ asset('js/filament/actions/actions.js') }}" defer></script>
+        <script src="{{ asset('js/filament/schemas/schemas.js') }}" defer></script>
+        <script src="{{ asset('js/filament/tables/tables.js') }}" defer></script>
     </body>
 </html>

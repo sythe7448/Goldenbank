@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Stop global SVG rules from affecting Filament */
+.fi svg { width: auto; height: auto; }
+
+/* Keep Filament icons at reasonable size */
+.fi [data-slot="icon"] svg,
+.fi .fi-icon {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+}
